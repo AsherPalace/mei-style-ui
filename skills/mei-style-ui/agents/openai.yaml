@@ -1,0 +1,4 @@
+interface:
+  display_name: "梅style UI"
+  short_description: "先生成多页面视觉效果图，再忠实实施并逐屏验收未来感网页 UI"
+  default_prompt: "Use $mei-style-ui to design this website image-first, get the visual direction approved, then implement and visually verify the result."

@@ -1,0 +1,100 @@
+:root {
+  --mei-page: #ecebe9;
+  --mei-shell: #fbfaf8;
+  --mei-ink: #0a0a0b;
+  --mei-muted: #68686c;
+  --mei-line: rgba(12, 12, 15, 0.12);
+  --mei-mint: #a8f7e8;
+  --mei-cyan: #55dbe7;
+  --mei-sky: #55bdf5;
+  --mei-violet: #8f68ff;
+  --mei-radius-shell: clamp(28px, 2.4vw, 40px);
+  --mei-radius-control: 999px;
+  --mei-shadow-shell: 0 28px 80px rgba(21, 24, 31, 0.09);
+  --mei-shadow-float: 0 18px 48px rgba(21, 24, 31, 0.14);
+  --mei-font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--mei-page);
+  color: var(--mei-ink);
+  font-family: var(--mei-font);
+}
+
+body {
+  margin: 0;
+  min-width: 1120px;
+}
+
+.mei-shell {
+  position: relative;
+  width: calc(100vw - 48px);
+  min-height: calc(100vh - 48px);
+  margin: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--mei-radius-shell);
+  background: var(--mei-shell);
+  box-shadow: var(--mei-shadow-shell);
+}
+
+.mei-optical-field {
+  position: absolute;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(255,255,255,.58), transparent 32%),
+    linear-gradient(120deg, var(--mei-mint), var(--mei-cyan) 52%, var(--mei-sky) 78%, var(--mei-violet));
+  box-shadow:
+    0 30px 90px rgba(66, 223, 221, 0.22),
+    inset -3px 3px 0 rgba(255, 255, 255, 0.55);
+}
+
+.mei-display {
+  margin: 0;
+  font-size: clamp(84px, 8.8vw, 142px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+}
+
+.mei-cta {
+  display: inline-flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 0 22px 0 34px;
+  border: 0;
+  border-radius: var(--mei-radius-control);
+  background: var(--mei-ink);
+  color: white;
+  font: 500 15px/1 var(--mei-font);
+  text-decoration: none;
+  box-shadow: var(--mei-shadow-float);
+}
+
+.mei-dock {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--mei-radius-control);
+  background: rgba(250, 250, 248, 0.78);
+  box-shadow: var(--mei-shadow-float);
+  backdrop-filter: blur(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
